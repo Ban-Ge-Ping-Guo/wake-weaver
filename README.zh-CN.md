@@ -1,5 +1,7 @@
 # Wake Weaver · 唤醒排程
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。切换到总线冲突示例，查看能否合并排程。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)
 
 ![wake-weaver in the browser](docs/preview.jpg)

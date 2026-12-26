@@ -1,0 +1,24 @@
+:root{--bg:#fcfcfa;--fg:#132338;--muted:#506374;--border:#d7dfe2;--accent:#125c99;--hot:#b63b1d;--panel:#f0f4f6}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,31vw,480px);gap:2.2vw;padding:25px 0;min-height:551px;height:calc(100vh - 161px)}
+section,aside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}aside{border-left:1px solid var(--border);padding-left:2vw;overflow:auto}
+#head{font-size:clamp(26px,2.5vw,42px)}#head span{font-weight:400;color:#8398a4}
+#plot{flex:1;min-height:0;touch-action:none;user-select:none;overflow:auto}#plot svg{height:100%;width:100%;min-width:600px}
+[data-row]{cursor:pointer}[data-edge=move]{cursor:grab}[data-edge=release],[data-edge=deadline],[data-edge=duration]{cursor:ew-resize}#rows{margin:4px 0}
+.grid{display:grid;grid-template-columns:minmax(70px,1.4fr) repeat(3,minmax(49px,1fr)) 38px;align-items:center;gap:4px;padding:5px 4px;min-height:39px;border-bottom:1px solid var(--border)}
+.grid.sel{background:color-mix(in srgb,var(--tone) 8%,transparent)}.grid.thead{color:var(--muted);font-size:13px;min-height:28px}
+.grid input,#lat{width:100%;background:transparent;border:1px solid transparent;padding:4px 0;border-radius:1px;font:16px var(--mono);height:29px}
+.grid input:first-child{font:14px "Microsoft YaHei UI";color:var(--tone);border-left:3px solid var(--tone);padding-left:7px}
+.grid input[type=checkbox]{height:17px;accent-color:var(--tone);cursor:pointer}
+.grid input:hover{border-color:var(--border)}#lat{width:58px;border:1px solid var(--border);padding-left:6px}
+label{font-size:13px}#detail{margin-top:auto;border-top:1px solid var(--border);padding:15px 0 0;overflow-wrap:anywhere}#detail p{margin-top:8px}
+#batches{border-top:1px solid var(--border);padding:20px 0}#batches button{font-size:13px}
+@media(max-width:1100px){main{display:block;height:auto}#plot{flex:none;height:430px}aside{padding:20px 0;border:0}.grid{grid-template-columns:1.3fr repeat(3,1fr) 38px}}
+@media(max-height:720px){main{padding:13px 0}#batches{padding:10px 0}.grid{padding:3px;min-height:34px}aside{gap:7px}}
+#magnify{display:none}
+@media(max-width:720px){
+ #magnify{display:inline-block;align-self:center}
+ #plot.expanded{touch-action:pan-x pan-y}
+ #plot.expanded [data-edge]{touch-action:none}
+ section #tree:not(.expanded),section #board:not(.expanded),section #plot:not(.expanded),section #diagram:not(.expanded),section #stream:not(.expanded){height:clamp(200px,66vw,404px)}
+ section #tree:not(.expanded) svg,section #board:not(.expanded) svg,section #plot:not(.expanded) svg,section #diagram:not(.expanded) svg,section #stream:not(.expanded) svg{min-width:0;min-height:0}
+}

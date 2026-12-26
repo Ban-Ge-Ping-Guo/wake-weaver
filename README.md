@@ -1,5 +1,7 @@
 # Wake Weaver
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Open the bus conflict example and check whether a merged schedule is possible. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文指南](README.zh-CN.md)
 
 ![wake-weaver in the browser](docs/preview.jpg)
